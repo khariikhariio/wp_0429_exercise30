@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Interaction Page</title>
+    <style>
+        body {
+            font-family: serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            border: 1px solid #ccc;
+            padding: 40px;
+            background: white;
+            text-align: center;
+            width: 200px;
+        }
+        #text-display {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: black;
+            transition: color 0.3s ease;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="text-display">Hello</div>
+        <button id="action-button">Button</button>
+    </div>
+
+    <script>
+        const button = document.getElementById('action-button');
+        const text = document.getElementById('text-display');
+
+        // Mouse over: Change color to pink
+        button.addEventListener('mouseover', () => {
+            text.style.color = '#ff00ff'; // Magenta/Pink
+        });
+
+        // Mouse out: Optional - reset color when moving away (standard behavior)
+        button.addEventListener('mouseout', () => {
+            if (text.innerText === "Hello") {
+                text.style.color = 'black';
+            }
+        });
+
+        // Mouse click: Change text to "Mouse Click"
+        button.addEventListener('click', () => {
+            text.innerText = 'Mouse Click';
+            text.style.color = '#ff00ff';
+        });
+    </script>
+
+</body>
+</html>
